@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#FFFDF7"/>
+  <ellipse cx="200" cy="310" rx="115" ry="22" fill="#4A2C18" opacity="0.10"/>
+  <!-- Ceramic Bowl -->
+  <path d="M95 215 C95 295 145 315 200 315 C255 315 305 295 305 215 Z" fill="#FFFFFF" stroke="#2D1B14" stroke-width="3"/>
+  <ellipse cx="200" cy="215" rx="105" ry="22" fill="#EFEBE9" stroke="#2D1B14" stroke-width="3"/>
+  <!-- Dark Chocolate Scoops -->
+  <circle cx="165" cy="182" r="56" fill="#4E342E"/>
+  <circle cx="235" cy="186" r="52" fill="#3E2723"/>
+  <circle cx="200" cy="145" r="58" fill="#5D4037"/>
+  <!-- Jaggery Caramel Drizzle -->
+  <path d="M155 135 Q185 155 205 125 Q225 145 245 132" fill="none" stroke="#FF9F1C" stroke-width="8" stroke-linecap="round"/>
+  <path d="M168 165 Q200 185 232 162" fill="none" stroke="#FF9F1C" stroke-width="6" stroke-linecap="round"/>
+  <!-- Dark Chocolate Curl -->
+  <rect x="210" y="95" width="26" height="16" rx="4" fill="#2D1B14" transform="rotate(18 210 95)"/>
+</svg>

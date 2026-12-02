@@ -1,0 +1,349 @@
+/* Custom styles for Kulfi & Co. */
+:root {
+  --bg-cream: #FFFDF7;
+  --surface-white: #FFFFFF;
+  --accent-mango: #FF9F1C;
+  --accent-rose: #D81B60;
+  --text-cacao: #2D1B14;
+  --badge-green: #2E7D32;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-cacao);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.warm-shadow {
+  box-shadow: 0 12px 30px rgba(74, 44, 24, 0.06);
+}
+
+.warm-shadow-lg {
+  box-shadow: 0 20px 45px rgba(74, 44, 24, 0.10);
+}
+
+/* Sticky Glassmorphism Navbar */
+.glass-nav {
+  background: rgba(255, 253, 247, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(45, 27, 20, 0.07);
+}
+
+/* Product Card Hover, Sheen & Staggered Grid Entrance */
+.product-card {
+  will-change: transform, opacity;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.32s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 22px 46px rgba(74, 44, 24, 0.12), 0 4px 12px rgba(255, 159, 28, 0.08);
+  border-color: rgba(255, 159, 28, 0.35);
+}
+
+.product-image-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.38) 50%, transparent 65%);
+  transform: translateX(-130%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.product-card:hover .product-image-wrap::after {
+  transform: translateX(130%);
+}
+
+.product-card:hover .product-visual {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+.product-visual {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-quick-hint {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover .product-quick-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes productCardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.95);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.product-card.is-entering {
+  opacity: 0;
+  animation: productCardEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--card-index, 0) * 55ms);
+}
+
+@keyframes wishlistPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.28); }
+  75% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+.wishlist-active-pop {
+  animation: wishlistPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Floating Hero Visual & Garnishes */
+@keyframes floatSlow {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+@keyframes floatGarnish {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-14px) rotate(8deg);
+  }
+}
+
+@keyframes floatGarnishAlt {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(10px) rotate(-10deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-garnish-1 {
+  animation: floatGarnish 4.2s ease-in-out infinite;
+}
+
+.animate-garnish-2 {
+  animation: floatGarnishAlt 4.8s ease-in-out infinite;
+}
+
+.animate-garnish-3 {
+  animation: floatGarnish 5.5s ease-in-out infinite 0.6s;
+}
+
+/* Hero background transition */
+.hero-surface {
+  transition: background 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hide scrollbar for horizontal filter bar on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Slide-over drawer transitions */
+.drawer-backdrop {
+  transition: opacity 0.3s ease;
+}
+
+.drawer-panel {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle pop animation for cart badge & fiesta slots */
+@keyframes popIn {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-pop {
+  animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Page Load Splash Overlay */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 159, 28, 0.14), var(--bg-cream) 65%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0.55s ease;
+}
+
+.page-loader.is-done {
+  opacity: 0;
+  transform: translateY(-10px) scale(1.02);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes loaderScoop {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+@keyframes loaderProgress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.loader-emblem {
+  animation: loaderScoop 1.2s ease-in-out infinite;
+}
+
+.loader-bar-fill {
+  animation: loaderProgress 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Page Load Staggered Entrance */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.load-anim-nav,
+.load-anim-up,
+.load-anim-scale {
+  opacity: 0;
+}
+
+body.page-loaded .load-anim-nav {
+  animation: fadeSlideDown 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+body.page-loaded .load-anim-up {
+  animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+body.page-loaded .load-anim-scale {
+  animation: scaleFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.load-delay-1 { animation-delay: 0.06s; }
+.load-delay-2 { animation-delay: 0.14s; }
+.load-delay-3 { animation-delay: 0.22s; }
+.load-delay-4 { animation-delay: 0.30s; }
+.load-delay-5 { animation-delay: 0.38s; }
+
+/* Scroll-Reveal for Below-the-Fold Sections */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader {
+    display: none !important;
+  }
+  .load-anim-nav,
+  .load-anim-up,
+  .load-anim-scale,
+  .reveal-section,
+  .product-card.is-entering {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

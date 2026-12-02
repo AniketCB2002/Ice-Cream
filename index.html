@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thandai & Co. — Childhood Summers, Scooped Fresh</title>
+  <meta name="description"
+    content="Small-batch artisanal Indian ice creams & stone-ground kulfis made with real Ratnagiri Alphonso, Kashmiri saffron, and A2 milk. Delivered chilled in under 30 minutes." />
+
+  <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFFDF7',
+            cacao: '#2D1B14',
+            mango: '#FF9F1C',
+            rose: '#D81B60',
+            pistachio: '#2E7D32',
+          },
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            warm: '0 12px 30px rgba(74, 44, 24, 0.06)',
+            'warm-lg': '0 20px 45px rgba(74, 44, 24, 0.10)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-cream text-cacao antialiased selection:bg-mango/25 selection:text-cacao">
+
+  <!-- Page Load Splash Screen -->
+  <div id="page-loader" class="page-loader" role="status" aria-label="Loading Thandai & Co.">
+    <div class="flex flex-col items-center gap-4">
+      <div
+        class="loader-emblem w-16 h-16 rounded-3xl bg-mango/15 border border-mango/35 shadow-warm-lg flex items-center justify-center">
+        <svg class="w-9 h-9 text-cacao" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
+          <path
+            d="M11 8C11 5.23858 13.2386 3 16 3C18.7614 3 21 5.23858 21 8L22.2 19.5C22.35 20.9 21.25 22 19.85 22H12.15C10.75 22 9.65 20.9 9.8 19.5L11 8Z"
+            fill="#FF9F1C" stroke="#2D1B14" stroke-width="1.8" />
+          <path d="M13 10.5H19" stroke="#FFFDF7" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M16 22V29" stroke="#2D1B14" stroke-width="2.4" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="text-center">
+        <p class="font-display font-extrabold text-2xl tracking-tight text-cacao">Thandai &amp; Co.</p>
+        <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-cacao/55 mt-0.5">Scooping Fresh...</p>
+      </div>
+      <div class="w-36 h-1.5 rounded-full bg-cacao/10 overflow-hidden">
+        <div class="loader-bar-fill w-1/2 h-full rounded-full bg-gradient-to-r from-mango to-rose"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A. Sticky Glassmorphism Navbar -->
+  <header class="glass-nav sticky top-0 z-40 load-anim-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+      <!-- Left: Brand Wordmark with minimal kulfi-stick icon -->
+      <a id="brand-reset-link" href="#" title="Reset &amp; Reload Thandai &amp; Co."
+        class="flex items-center gap-2.5 group shrink-0">
+        <div
+          class="w-10 h-10 rounded-2xl bg-mango/15 border border-mango/30 flex items-center justify-center group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6 text-cacao" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path
+              d="M11 8C11 5.23858 13.2386 3 16 3C18.7614 3 21 5.23858 21 8L22.2 19.5C22.35 20.9 21.25 22 19.85 22H12.15C10.75 22 9.65 20.9 9.8 19.5L11 8Z"
+              fill="#FF9F1C" stroke="#2D1B14" stroke-width="1.8" />
+            <path d="M13 10.5H19" stroke="#FFFDF7" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M16 22V29" stroke="#2D1B14" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-display font-extrabold text-xl tracking-tight text-cacao block">Thandai &amp; Co.</span>
+          <span
+            class="text-[10px] uppercase tracking-[0.18em] font-semibold text-cacao/55 block">Scoop-Smile-Repeat</span>
+        </div>
+      </a>
+
+      <!-- Center Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-cacao/80">
+        <a href="#flavors" data-nav-filter="All Flavors" class="hover:text-rose transition-colors">All Flavors</a>
+        <a href="#flavors" data-nav-filter="Today Offer" class="hover:text-rose transition-colors">Today Offer</a>
+        <a href="#fiesta-box" class="hover:text-rose transition-colors">Party Tubs</a>
+        <a href="#our-story" class="hover:text-rose transition-colors">Our Story</a>
+        <a href="#contact" class="hover:text-rose transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Utility -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Header Location Icon -->
+        <button id="header-location-btn" type="button" aria-label="Select Delivery Location"
+          title="Select Delivery Location"
+          class="relative w-10 h-10 rounded-full bg-white border border-cacao/10 shadow-warm flex items-center justify-center text-cacao hover:text-mango hover:border-mango/40 transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+          </svg>
+        </button>
+
+        <!-- Wishlist Heart Icon -->
+        <button id="wishlist-btn" type="button" aria-label="View Wishlist"
+          class="relative w-10 h-10 rounded-full bg-white border border-cacao/10 shadow-warm flex items-center justify-center text-cacao hover:text-rose hover:border-rose/30 transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+          </svg>
+          <span id="wishlist-count"
+            class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Slide-Over Cart Drawer Trigger -->
+        <button id="cart-trigger-btn" type="button"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-cacao text-cream text-sm font-bold shadow-warm hover:bg-cacao/90 transition-all active:scale-95">
+          <svg class="w-4 h-4 text-mango" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+          </svg>
+          <span>Cart</span>
+          <span id="cart-count-badge"
+            class="min-w-[20px] h-5 px-1.5 rounded-full bg-mango text-cacao text-xs font-extrabold flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- B. Hero Section (Split / Interactive Flavor Switcher) -->
+    <section id="hero-section" class="hero-surface relative overflow-hidden pt-8 pb-16 sm:pt-24 sm:pb-24"
+      style="background: radial-gradient(circle at 80% 35%, rgba(255, 159, 28, 0.18), rgba(255, 253, 247, 1) 62%);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <!-- Left Copy & Flavor Switcher -->
+          <div class="lg:col-span-6 space-y-6 z-10">
+            <div
+              class="load-anim-up load-delay-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-cacao/10 shadow-warm text-xs font-bold text-cacao">
+              <span class="w-2.5 h-2.5 rounded-full bg-pistachio inline-block"></span>
+              <span>100% Eggless • Pure A2 Gir Cow Milk • Zero Palm Oil</span>
+            </div>
+
+            <h1
+              class="load-anim-up load-delay-2 font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.06] tracking-tight text-cacao">
+              Childhood Summers, <span id="hero-highlight" class="text-mango italic">Scooped Fresh.</span>
+            </h1>
+
+            <p class="load-anim-up load-delay-3 text-base sm:text-lg text-cacao/75 max-w-xl leading-relaxed">
+              Small-batch artisanal ice creams &amp; stone-ground kulfis made with real Ratnagiri Alphonso, Kashmiri
+              saffron, and A2 milk.
+            </p>
+
+            <!-- Interactive Flavor Switcher Pills -->
+            <div class="load-anim-up load-delay-4 space-y-2.5">
+              <p class="text-xs font-bold uppercase tracking-wider text-cacao/55">Preview Hero Scoop</p>
+              <div class="flex flex-wrap gap-2.5" role="tablist" aria-label="Hero flavor switcher">
+                <button type="button" data-hero-flavor="mango"
+                  class="hero-pill active inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-bold border transition-all bg-cacao text-cream border-cacao shadow-warm">
+                  <span>🥭</span>
+                  <span>Alphonso Mango</span>
+                </button>
+                <button type="button" data-hero-flavor="rose"
+                  class="hero-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-bold border transition-all bg-white text-cacao border-cacao/12 hover:border-rose/40">
+                  <span>🌹</span>
+                  <span>Rose Gulkand</span>
+                </button>
+                <button type="button" data-hero-flavor="kaapi"
+                  class="hero-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-bold border transition-all bg-white text-cacao border-cacao/12 hover:border-cacao/40">
+                  <span>☕</span>
+                  <span>Filter Kaapi</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Primary & Secondary CTAs -->
+            <div class="load-anim-up load-delay-5 flex flex-wrap items-center gap-4 pt-2">
+              <button id="hero-cta-btn" type="button"
+                class="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-mango text-cacao font-extrabold text-base shadow-warm-lg hover:brightness-105 transition-all active:scale-95">
+                <span id="hero-cta-text">Order Tub — ₹349</span>
+                <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd"
+                    d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+                    clip-rule="evenodd" />
+                </svg>
+              </button>
+              <a href="#fiesta-box"
+                class="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-white border border-cacao/15 text-cacao font-bold text-sm hover:border-cacao/40 transition-colors shadow-warm">
+                <span>Build 4-Tub Fiesta Box</span>
+                <span class="px-2 py-0.5 rounded-full bg-pistachio/15 text-pistachio text-xs font-extrabold">15%
+                  OFF</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Floating Scoop Visual & Garnishes -->
+          <div
+            class="load-anim-scale load-delay-3 lg:col-span-6 relative flex items-center justify-center min-h-[340px] sm:min-h-[430px]">
+            <!-- Soft Radial Glow -->
+            <div id="hero-glow"
+              class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-mango/25 blur-3xl transition-colors duration-500">
+            </div>
+
+            <!-- Floating Ingredient Garnishes -->
+            <div id="garnish-1"
+              class="animate-garnish-1 absolute top-4 left-6 sm:left-12 z-20 px-3.5 py-2 rounded-2xl bg-white/95 backdrop-blur border border-cacao/10 shadow-warm text-sm font-bold flex items-center gap-1.5">
+              <span class="text-xl">🥭</span>
+              <span class="text-xs text-cacao/80">Ratnagiri Pulp</span>
+            </div>
+            <div id="garnish-2"
+              class="animate-garnish-2 absolute bottom-8 left-4 sm:left-8 z-20 px-3.5 py-2 rounded-2xl bg-white/95 backdrop-blur border border-cacao/10 shadow-warm text-sm font-bold flex items-center gap-1.5">
+              <span class="text-xl">✨</span>
+              <span class="text-xs text-cacao/80">Kashmiri Kesar</span>
+            </div>
+            <div id="garnish-3"
+              class="animate-garnish-3 absolute top-10 right-4 sm:right-8 z-20 px-3.5 py-2 rounded-2xl bg-white/95 backdrop-blur border border-cacao/10 shadow-warm text-sm font-bold flex items-center gap-1.5">
+              <span class="text-xl">❄️</span>
+              <span class="text-xs text-cacao/80">-18°C Chilled</span>
+            </div>
+
+            <!-- Main Floating Scoop Card -->
+            <div
+              class="animate-float-slow relative z-10 w-72 h-72 sm:w-[370px] sm:h-[370px] rounded-[2.5rem] bg-white p-4 shadow-warm-lg border border-cacao/8 flex items-center justify-center">
+              <img id="hero-image" src="assets/alphonso-mango.jpg" alt="Ratnagiri Alphonso Mango Ice Cream"
+                class="w-full h-full object-cover rounded-[2rem] transition-all duration-500" />
+              <!-- Floating Flavor Tag -->
+              <div
+                class="absolute -bottom-4 right-6 px-4 py-2 rounded-2xl bg-cacao text-cream shadow-warm-lg flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-mango"></span>
+                <div>
+                  <p id="hero-card-title" class="text-xs font-extrabold leading-tight">Ratnagiri Alphonso</p>
+                  <p id="hero-card-sub" class="text-[10px] text-cream/70">500ml Artisanal Tub</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. Cold-Chain Delivery Trust Strip (Placed cleanly right below Hero for immediate trust) -->
+    <section class="reveal-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 shadow-warm border border-cacao/8 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-mango/15 flex items-center justify-center text-2xl shrink-0">❄️</div>
+          <div>
+            <h3 class="font-display font-bold text-base text-cacao">-18°C Dry-Ice Packaging</h3>
+            <p class="text-xs text-cacao/65 mt-0.5">Zero melt guarantee from our churner to your spoon.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow-warm border border-cacao/8 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-pistachio/12 flex items-center justify-center text-2xl shrink-0">🥛
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-base text-cacao">Pure A2 Cow Milk &amp; Real Fruits</h3>
+            <p class="text-xs text-cacao/65 mt-0.5">Zero palm oil, zero frozen dessert shortcuts.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow-warm border border-cacao/8 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-rose/12 flex items-center justify-center text-2xl shrink-0">⚡</div>
+          <div>
+            <h3 class="font-display font-bold text-base text-cacao">30-Minute Express Delivery</h3>
+            <p class="text-xs text-cacao/65 mt-0.5">Dispatched chilled from our nearest dark creamery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. Category & Dietary Filter Bar + D. Product Grid -->
+    <section id="flavors" class="reveal-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-rose">Ice-Cream Menu Card</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-cacao mt-1">Pick Your Scoop</h2>
+        </div>
+
+        <!-- Product Search Field -->
+        <div class="relative w-full md:w-80">
+          <svg class="w-4 h-4 text-cacao/45 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input id="flavor-search-input" type="text" placeholder="Search flavors, kulfis, ingredients..."
+            aria-label="Search flavors"
+            class="w-full h-11 pl-11 pr-10 rounded-full bg-white border border-cacao/12 text-sm text-cacao placeholder:text-cacao/40 shadow-warm focus:outline-none focus:border-mango focus:ring-2 focus:ring-mango/25 transition-all" />
+          <button id="flavor-search-clear" type="button" aria-label="Clear search"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-cacao/8 hover:bg-cacao hover:text-cream text-cacao/65 text-xs font-bold flex items-center justify-center transition-colors">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Pill Filters -->
+      <div id="filter-bar" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-3 mb-8">
+        <button type="button" data-filter="All Flavors"
+          class="filter-pill active shrink-0 px-4 py-2.5 rounded-full text-sm font-bold bg-cacao text-cream border border-cacao transition-all">
+          All Flavors
+        </button>
+        <button type="button" data-filter="Today Offer"
+          class="filter-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-bold bg-white text-rose border border-rose/30 hover:bg-rose/5 transition-all">
+          <span>🔥</span>
+          <span>Today Offer</span>
+        </button>
+        <button type="button" data-filter="Desi Classics"
+          class="filter-pill shrink-0 px-4 py-2.5 rounded-full text-sm font-bold bg-white text-cacao border border-cacao/12 hover:border-cacao/40 transition-all">
+          Desi Classics
+        </button>
+        <button type="button" data-filter="Fruit & Sorbet"
+          class="filter-pill shrink-0 px-4 py-2.5 rounded-full text-sm font-bold bg-white text-cacao border border-cacao/12 hover:border-cacao/40 transition-all">
+          Fruit &amp; Sorbet
+        </button>
+        <button type="button" data-filter="Sugar-Free"
+          class="filter-pill shrink-0 px-4 py-2.5 rounded-full text-sm font-bold bg-white text-cacao border border-cacao/12 hover:border-cacao/40 transition-all">
+          Sugar-Free
+        </button>
+        <button type="button" data-filter="Kulfi Sticks"
+          class="filter-pill shrink-0 px-4 py-2.5 rounded-full text-sm font-bold bg-white text-cacao border border-cacao/12 hover:border-cacao/40 transition-all">
+          Kulfi Sticks
+        </button>
+        <button type="button" data-filter="100% Eggless"
+          class="filter-pill shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-bold bg-white text-pistachio border border-pistachio/30 hover:bg-pistachio/5 transition-all">
+          <span class="w-2.5 h-2.5 rounded-full bg-pistachio inline-block ring-2 ring-pistachio/25"></span>
+          <span>100% Eggless</span>
+        </button>
+      </div>
+
+      <!-- 4-Column Responsive Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- E. "Build Your Fiesta Box" (Custom 4-Tub Bundle) -->
+    <section id="fiesta-box" class="reveal-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+      <div class="bg-white rounded-[2rem] shadow-warm-lg border border-cacao/8 overflow-hidden">
+        <div class="grid lg:grid-cols-12">
+          <!-- Left: Flavor Picker -->
+          <div class="lg:col-span-7 p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-cacao/8">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose/10 text-rose text-xs font-extrabold uppercase tracking-wider mb-3">
+              <span>🎉 Party &amp; Gifting</span>
+              <span>•</span>
+              <span>Save 15%</span>
+            </div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-cacao">Build Your Fiesta Box</h2>
+            <p class="text-sm text-cacao/70 mt-2 max-w-xl">
+              Pick any 4 mini-tubs (125ml) to fill your insulated dry-ice gift box and unlock an instant <strong>15%
+                Combo Discount</strong>.
+            </p>
+
+            <!-- Mini-Tub Selection Grid -->
+            <div id="fiesta-picker-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 mt-7">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <!-- Right: Visual Gift Box Slots & Progress -->
+          <div class="lg:col-span-5 p-6 sm:p-10 bg-cream/70 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-display font-bold text-xl text-cacao">Your Fiesta Gift Box</h3>
+                <span id="fiesta-progress-text"
+                  class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-mango/20 text-cacao">0 of 4 scoops
+                  selected</span>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="w-full h-2.5 rounded-full bg-cacao/10 overflow-hidden mb-6">
+                <div id="fiesta-progress-bar" class="h-full bg-mango rounded-full transition-all duration-300"
+                  style="width: 0%;"></div>
+              </div>
+
+              <!-- 4 Visual Slots -->
+              <div id="fiesta-slots" class="grid grid-cols-2 gap-3.5">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+
+            <!-- Pricing & CTA -->
+            <div class="mt-8 pt-6 border-t border-cacao/10 space-y-4">
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-cacao/70 font-medium">4 × 125ml Mini-Tubs</span>
+                <span id="fiesta-original-price" class="text-cacao/50 line-through font-semibold">₹480</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-pistachio block">15% Combo Discount
+                    Unlocked</span>
+                  <span class="font-display font-extrabold text-2xl text-cacao">Box Total</span>
+                </div>
+                <span id="fiesta-final-price" class="font-display font-extrabold text-3xl text-cacao">₹408</span>
+              </div>
+              <button id="fiesta-add-btn" type="button" disabled
+                class="w-full py-4 rounded-full bg-cacao text-cream font-extrabold text-sm shadow-warm disabled:opacity-40 disabled:cursor-not-allowed hover:bg-cacao/90 transition-all">
+                Select 4 Scoops to Unlock 15% Off
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section id="our-story" class="reveal-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+      <div
+        class="rounded-[2rem] bg-cacao text-cream p-8 sm:p-12 lg:p-16 grid lg:grid-cols-12 gap-8 items-center shadow-warm-lg">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-mango">Our Story</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight">
+            Born from clay matkas, summer train journeys, and late-night kulfi carts.
+          </h2>
+          <p class="text-cream/80 text-sm sm:text-base leading-relaxed">
+            At Thandai &amp; Co., we slow-simmer single-origin A2 Gir cow milk in heavy brass kadhais, fold in
+            hand-pounded Kashmiri saffron and Ratnagiri Alphonso pulp, and blast-freeze in small batches—bringing
+            nostalgic Indian mithai flavors to your doorstep in under 30 minutes.
+          </p>
+        </div>
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-white/10 p-5 border border-white/10">
+            <p class="font-display font-extrabold text-3xl text-mango">100%</p>
+            <p class="text-xs text-cream/80 mt-1 font-medium">Eggless &amp; Preservative-Free</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-5 border border-white/10">
+            <p class="font-display font-extrabold text-3xl text-mango">25 min</p>
+            <p class="text-xs text-cream/80 mt-1 font-medium">Average Chilled Delivery</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-5 border border-white/10">
+            <p class="font-display font-extrabold text-3xl text-mango">8 hrs</p>
+            <p class="text-xs text-cream/80 mt-1 font-medium">Slow-Simmered Rabri Base</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-5 border border-white/10">
+            <p class="font-display font-extrabold text-3xl text-mango">-18°C</p>
+            <p class="text-xs text-cream/80 mt-1 font-medium">Dry-Ice Cold Chain</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <!-- Footer -->
+  <footer id="contact" class="reveal-section border-t border-cacao/10 bg-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-cacao/10">
+        <!-- Brand Info -->
+        <div class="space-y-2.5">
+          <div class="flex items-start gap-1 flex-col">
+            <span class="font-display font-extrabold text-xl text-cacao">Thandai &amp; Co.</span>
+            <span class="text-xs font-semibold text-cacao/55">• Artisanal Indian Creamery</span>
+          </div>
+          <p class="text-xs text-cacao/65 leading-relaxed max-w-xs">
+            Made with pure A2 milk, real fruits &amp; nostalgic summer love. Delivered chilled in -18°C dry-ice packs.
+          </p>
+        </div>
+
+        <!-- Branch & Delivery Hours -->
+        <div class="space-y-2 text-xs text-cacao/75">
+          <h3 class="font-display font-bold text-sm text-cacao">Branch &amp; Delivery</h3>
+          <p>📍 <strong>Bansberia Branch:</strong> Kundogoli, Bansberia, Hooghly 712502</p>
+          <p>🚚 <strong>Delivery Zone:</strong> Bansberia, Bandel &amp; Tribeni (within 10 km)</p>
+          <p>🕒 <strong>Hours:</strong> Daily, 10:00 AM – 10:00 PM</p>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="space-y-2 text-xs text-cacao/75">
+          <h3 class="font-display font-bold text-sm text-cacao">Contact Us</h3>
+          <p>
+            📞 <a href="tel:+8910574796" class="font-semibold text-cacao hover:text-rose transition-colors">+91
+              8910574796</a>
+          </p>
+          <p>
+            ✉️ <a href="mailto:hello@thandaiandco.in"
+              class="font-semibold text-cacao hover:text-rose transition-colors">hello@thandaiandco.in</a>
+          </p>
+          <p class="pt-1 flex items-center gap-3">
+            <a href="#flavors" class="font-bold text-mango hover:underline">Menu</a>
+            <span class="text-cacao/30">•</span>
+            <a href="#fiesta-box" class="font-bold text-mango hover:underline">Fiesta Box</a>
+            <span class="text-cacao/30">•</span>
+            <a href="#our-story" class="font-bold text-mango hover:underline">Our Story</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-cacao/55">
+        <p>© 2026 Thandai &amp; Co. All rights reserved.</p>
+        <p>100% Eggless • Pure A2 Milk • Zero Palm Oil</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- G. Slide-Over Cart Drawer -->
+  <div id="cart-drawer-overlay" class="fixed inset-0 z-50 hidden">
+    <div id="cart-backdrop" class="drawer-backdrop fixed inset-0 bg-cacao/40 backdrop-blur-xs opacity-0"></div>
+    <aside id="cart-panel"
+      class="drawer-panel fixed top-0 right-0 h-full w-full max-w-md bg-cream shadow-2xl translate-x-full flex flex-col">
+      <!-- Drawer Header -->
+      <div class="p-5 sm:p-6 border-b border-cacao/10 bg-white flex items-center justify-between">
+        <div>
+          <h2 class="font-display font-extrabold text-xl text-cacao">Your Chilled Cart</h2>
+          <p class="text-xs text-cacao/60">Packed with -18°C dry-ice packs</p>
+        </div>
+        <button id="cart-close-btn" type="button" aria-label="Close Cart"
+          class="w-9 h-9 rounded-full bg-cream border border-cacao/10 flex items-center justify-center text-cacao hover:bg-cacao hover:text-cream transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <!-- Free Delivery Progress Bar -->
+      <div class="px-5 sm:px-6 py-4 bg-mango/10 border-b border-mango/20">
+        <p id="free-delivery-text" class="text-xs font-bold text-cacao mb-2">
+          Add ₹500 more for Free Dry-Ice Delivery!
+        </p>
+        <div class="w-full h-2 rounded-full bg-white overflow-hidden">
+          <div id="free-delivery-bar" class="h-full bg-pistachio rounded-full transition-all duration-300"
+            style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Itemized Cart List -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
+        <!-- Populated by app.js -->
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="p-5 sm:p-6 bg-white border-t border-cacao/10 space-y-4">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-cacao/70">
+            <span>Subtotal</span>
+            <span id="cart-subtotal" class="font-bold text-cacao">₹0</span>
+          </div>
+          <div class="flex justify-between text-cacao/70">
+            <span>Dry-Ice Express Delivery</span>
+            <span id="cart-delivery-fee" class="font-bold text-cacao">₹49</span>
+          </div>
+          <div class="flex justify-between text-base font-extrabold text-cacao pt-2 border-t border-cacao/10">
+            <span>Total</span>
+            <span id="cart-total">₹0</span>
+          </div>
+        </div>
+        <button id="checkout-btn" type="button"
+          class="w-full py-4 rounded-full bg-mango text-cacao font-extrabold text-sm shadow-warm hover:brightness-105 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+          Buy Now ->
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Quick-View Modal -->
+  <div id="quickview-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cacao/45 backdrop-blur-xs">
+    <div
+      class="bg-white rounded-[2rem] max-w-lg w-full overflow-hidden shadow-warm-lg border border-cacao/10 animate-pop relative">
+      <button id="quickview-close" type="button" aria-label="Close Quick View"
+        class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-cream/90 border border-cacao/10 flex items-center justify-center text-cacao hover:bg-cacao hover:text-cream transition-colors">
+        ✕
+      </button>
+      <div id="quickview-content">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Location Modal (Opened by Header Location Icon) -->
+  <div id="pincode-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cacao/45 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-warm-lg border border-cacao/10 animate-pop">
+      <div class="flex items-start justify-between mb-3">
+        <div>
+          <h3 class="font-display font-bold text-xl text-cacao">Verify Delivery Location</h3>
+          <p class="text-xs text-cacao/65 mt-0.5">Please select and verify one of the locations below for delivery
+            (within <strong>10 km</strong> of <strong>Bansberia</strong> branch).
+          </p>
+        </div>
+        <button id="pincode-close" type="button" aria-label="Close Location Modal"
+          class="w-8 h-8 rounded-full bg-cream flex items-center justify-center text-cacao/60 hover:bg-cacao hover:text-cream transition-colors shrink-0">✕</button>
+      </div>
+
+      <!-- Active Location Indicator -->
+      <div id="active-location-badge"
+        class="mb-3 px-3.5 py-2 rounded-xl bg-pistachio/12 border border-pistachio/25 text-xs font-bold text-pistachio flex items-center gap-2">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+        </svg>
+        <span id="active-location-text">Active: Bansberia (All Places, 712502) • 0.5 km (Delivery Available)</span>
+      </div>
+
+
+      <!-- User Selects Own Area -->
+      <form id="custom-area-form" class="mt-4 pt-4  space-y-2">
+        <label for="custom-area-input" class="block text-[11px] font-bold uppercase tracking-wider text-cacao/55">
+          Or Enter Your Own Area
+        </label>
+        <div class="flex gap-2">
+          <input id="custom-area-input" type="text" placeholder="e.g. Kundogoli, Station Para, Shibpur..."
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-cream border border-cacao/15 text-xs sm:text-sm font-semibold text-cacao placeholder:text-cacao/40 focus:outline-none focus:border-mango" />
+          <select id="custom-area-zone"
+            class="px-3 py-2.5 rounded-xl bg-cream border border-cacao/15 text-xs font-bold text-cacao focus:outline-none focus:border-mango">
+            <option value="Bansberia|0.8|14 mins">Bansberia</option>
+            <option value="Tribeni|3.5|20 mins">Tribeni</option>
+            <option value="Bandel|4.8|24 mins">Bandel</option>
+            <option value="Outside Zone|12.5|No Delivery">Other</option>
+          </select>
+        </div>
+        <button type="submit"
+          class="w-full py-2.5 rounded-full bg-cacao text-cream text-xs font-extrabold hover:bg-cacao/90 transition-colors">
+          Verify My Area
+        </button>
+      </form>
+
+      <button id="verify-active-location-btn" type="button"
+        class="mt-3 w-full py-3 rounded-full bg-mango text-cacao font-extrabold text-sm shadow-warm hover:brightness-105 transition-all">
+        Verify Delivery Location
+      </button>
+
+      <!-- User Selected Area History -->
+      <div class="mt-4 pt-3 border-t border-cacao/10 flex items-center justify-between mb-2">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-cacao/55">Your Area History</p>
+        <button id="clear-area-history-btn" type="button"
+          class="hidden text-[11px] font-bold text-rose hover:underline">Clear</button>
+      </div>
+      <div class="space-y-2 max-h-48 overflow-y-auto pr-1" id="city-options">
+        <!-- Populated dynamically by app.js -->
+      </div>
+
+
+    </div>
+  </div>
+
+  <!-- Location Verified Pop-up Modal -->
+  <div id="location-popup-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cacao/45 backdrop-blur-xs">
+    <div
+      class="bg-white rounded-[2rem] max-w-md w-full p-6 sm:p-7 shadow-warm-lg border border-cacao/10 animate-pop relative">
+      <button id="location-popup-close" type="button" aria-label="Close Location Confirmation"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream border border-cacao/10 flex items-center justify-center text-cacao/70 hover:bg-cacao hover:text-cream transition-colors">
+        ✕
+      </button>
+      <div id="location-popup-content">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-cacao text-cream text-xs sm:text-sm font-bold shadow-warm-lg items-center gap-2">
+    <span id="toast-msg">Added to cart</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

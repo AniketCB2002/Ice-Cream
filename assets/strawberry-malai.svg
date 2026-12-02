@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#FFFDF7"/>
+  <ellipse cx="200" cy="310" rx="115" ry="22" fill="#4A2C18" opacity="0.10"/>
+  <!-- Ceramic Bowl -->
+  <path d="M95 215 C95 295 145 315 200 315 C255 315 305 295 305 215 Z" fill="#FFFFFF" stroke="#2D1B14" stroke-width="3"/>
+  <ellipse cx="200" cy="215" rx="105" ry="22" fill="#FFF5F7" stroke="#2D1B14" stroke-width="3"/>
+  <!-- Strawberry Scoops -->
+  <circle cx="165" cy="182" r="56" fill="#F46B8A"/>
+  <circle cx="235" cy="186" r="52" fill="#E84A70"/>
+  <circle cx="200" cy="145" r="58" fill="#FF7B9C"/>
+  <!-- Cream Swirl & Berry Chunks -->
+  <path d="M162 135 Q195 110 232 140 Q205 160 175 150 Z" fill="#FFFDF7" opacity="0.85"/>
+  <circle cx="182" cy="165" r="7" fill="#C2185B"/>
+  <circle cx="222" cy="155" r="6" fill="#C2185B"/>
+  <circle cx="205" cy="192" r="8" fill="#C2185B"/>
+  <!-- Fresh Strawberry Garnish -->
+  <path d="M245 100 C262 85 282 102 272 125 C265 138 242 136 238 122 C234 110 238 106 245 100 Z" fill="#D81B60" stroke="#2D1B14" stroke-width="2.5"/>
+  <path d="M250 96 L262 84 L268 98 Z" fill="#2E7D32"/>
+</svg>

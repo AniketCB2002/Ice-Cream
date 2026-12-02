@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#FFFDF7"/>
+  <ellipse cx="200" cy="310" rx="115" ry="22" fill="#4A2C18" opacity="0.10"/>
+  <!-- Ceramic Bowl -->
+  <path d="M95 215 C95 295 145 315 200 315 C255 315 305 295 305 215 Z" fill="#FFFFFF" stroke="#2D1B14" stroke-width="3"/>
+  <ellipse cx="200" cy="215" rx="105" ry="22" fill="#F9FBE7" stroke="#2D1B14" stroke-width="3"/>
+  <!-- Sitaphal Cream Scoops -->
+  <circle cx="165" cy="182" r="56" fill="#F3EFE0" stroke="#E0D8C0" stroke-width="2"/>
+  <circle cx="235" cy="186" r="52" fill="#EAE3CE" stroke="#D7CEB2" stroke-width="2"/>
+  <circle cx="200" cy="145" r="58" fill="#FAF7EE" stroke="#E0D8C0" stroke-width="2"/>
+  <!-- Grainy Sitaphal Texture & Mint Leaf -->
+  <circle cx="185" cy="145" r="4" fill="#D7CEB2"/>
+  <circle cx="212" cy="158" r="5" fill="#D7CEB2"/>
+  <circle cx="195" cy="175" r="4" fill="#D7CEB2"/>
+  <path d="M235 112 C250 86 278 90 270 118 C262 132 244 128 235 112 Z" fill="#2E7D32" stroke="#2D1B14" stroke-width="2.5"/>
+</svg>
