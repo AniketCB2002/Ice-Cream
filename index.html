@@ -50,15 +50,8 @@
   <div id="page-loader" class="page-loader" role="status" aria-label="Loading Thandai & Co.">
     <div class="flex flex-col items-center gap-4">
       <div
-        class="loader-emblem w-16 h-16 rounded-3xl bg-mango/15 border border-mango/35 shadow-warm-lg flex items-center justify-center">
-        <svg class="w-9 h-9 text-cacao" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true">
-          <path
-            d="M11 8C11 5.23858 13.2386 3 16 3C18.7614 3 21 5.23858 21 8L22.2 19.5C22.35 20.9 21.25 22 19.85 22H12.15C10.75 22 9.65 20.9 9.8 19.5L11 8Z"
-            fill="#FF9F1C" stroke="#2D1B14" stroke-width="1.8" />
-          <path d="M13 10.5H19" stroke="#FFFDF7" stroke-width="1.6" stroke-linecap="round" />
-          <path d="M16 22V29" stroke="#2D1B14" stroke-width="2.4" stroke-linecap="round" />
-        </svg>
+        class="loader-emblem w-16 h-16 rounded-3xl bg-mango/15 border border-mango/35 shadow-warm-lg flex items-center justify-center p-1.5 overflow-hidden">
+        <img src="assets/Brand logo.png" alt="Thandai &amp; Co. Logo" class="w-full h-full object-contain" />
       </div>
       <div class="text-center">
         <p class="font-display font-extrabold text-2xl tracking-tight text-cacao">Thandai &amp; Co.</p>
@@ -77,17 +70,10 @@
       <a id="brand-reset-link" href="#" title="Reset &amp; Reload Thandai &amp; Co."
         class="flex items-center gap-2.5 group shrink-0">
         <div
-          class="w-10 h-10 rounded-2xl bg-mango/15 border border-mango/30 flex items-center justify-center group-hover:scale-105 transition-transform">
-          <svg class="w-6 h-6 text-cacao" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true">
-            <path
-              d="M11 8C11 5.23858 13.2386 3 16 3C18.7614 3 21 5.23858 21 8L22.2 19.5C22.35 20.9 21.25 22 19.85 22H12.15C10.75 22 9.65 20.9 9.8 19.5L11 8Z"
-              fill="#FF9F1C" stroke="#2D1B14" stroke-width="1.8" />
-            <path d="M13 10.5H19" stroke="#FFFDF7" stroke-width="1.6" stroke-linecap="round" />
-            <path d="M16 22V29" stroke="#2D1B14" stroke-width="2.4" stroke-linecap="round" />
-          </svg>
+          class="w-10 h-10 rounded-2xl bg-mango/15 border border-mango/30 flex items-center justify-center p-1 overflow-hidden group-hover:scale-105 transition-transform">
+          <img src="assets/Brand logo.png" alt="Thandai &amp; Co. Logo" class="w-full h-full object-contain" />
         </div>
-        <div class="leading-tight">
+        <div class="hidden sm:block leading-tight">
           <span class="font-display font-extrabold text-xl tracking-tight text-cacao block">Thandai &amp; Co.</span>
           <span
             class="text-[10px] uppercase tracking-[0.18em] font-semibold text-cacao/55 block">Scoop-Smile-Repeat</span>
@@ -104,11 +90,11 @@
       </nav>
 
       <!-- Right Utility -->
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <!-- Header Location Icon -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Header Location Icon (Desktop) -->
         <button id="header-location-btn" type="button" aria-label="Select Delivery Location"
           title="Select Delivery Location"
-          class="relative w-10 h-10 rounded-full bg-white border border-cacao/10 shadow-warm flex items-center justify-center text-cacao hover:text-mango hover:border-mango/40 transition-colors">
+          class="hidden lg:flex relative w-10 h-10 rounded-full bg-white border border-cacao/10 shadow-warm items-center justify-center text-cacao hover:text-mango hover:border-mango/40 transition-colors">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
             <path stroke-linecap="round" stroke-linejoin="round"
@@ -116,9 +102,9 @@
           </svg>
         </button>
 
-        <!-- Wishlist Heart Icon -->
+        <!-- Wishlist Heart Icon (Desktop) -->
         <button id="wishlist-btn" type="button" aria-label="View Wishlist"
-          class="relative w-10 h-10 rounded-full bg-white border border-cacao/10 shadow-warm flex items-center justify-center text-cacao hover:text-rose hover:border-rose/30 transition-colors">
+          class="hidden lg:flex relative w-10 h-10 rounded-full bg-white border border-cacao/10 shadow-warm items-center justify-center text-cacao hover:text-rose hover:border-rose/30 transition-colors">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round"
               d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
@@ -129,17 +115,68 @@
 
         <!-- Slide-Over Cart Drawer Trigger -->
         <button id="cart-trigger-btn" type="button"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-cacao text-cream text-sm font-bold shadow-warm hover:bg-cacao/90 transition-all active:scale-95">
-          <svg class="w-4 h-4 text-mango" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full bg-cacao text-cream text-xs sm:text-sm font-bold shadow-warm hover:bg-cacao/90 transition-all active:scale-95">
+          <svg class="w-4 h-4 text-mango shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round"
               d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
           </svg>
-          <span>Cart</span>
+          <span class="hidden sm:inline">Cart</span>
           <span id="cart-count-badge"
             class="min-w-[20px] h-5 px-1.5 rounded-full bg-mango text-cacao text-xs font-extrabold flex items-center justify-center">0</span>
         </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white border border-cacao/10 shadow-warm flex items-center justify-center text-cacao hover:border-cacao/30 transition-colors">
+          <svg id="mobile-menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="mobile-menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
       </div>
     </div>
+
+    <!-- Mobile Navigation Panel -->
+    <nav id="mobile-nav-drawer" aria-label="Mobile Navigation"
+      class="hidden lg:hidden border-t border-cacao/10 bg-cream/95 backdrop-blur-md px-4 py-4">
+      <div class="max-w-7xl mx-auto flex flex-col gap-1 text-sm font-semibold text-cacao/85">
+        <a href="#flavors" data-nav-filter="All Flavors"
+          class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-mango/15 hover:text-cacao transition-colors">All Flavors</a>
+        <a href="#flavors" data-nav-filter="Today Offer"
+          class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-rose/10 hover:text-rose transition-colors">🔥 Today Offer</a>
+        <a href="#fiesta-box"
+          class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-mango/15 hover:text-cacao transition-colors">Party Tubs</a>
+        <a href="#our-story"
+          class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-mango/15 hover:text-cacao transition-colors">Our Story</a>
+        <a href="#contact"
+          class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-mango/15 hover:text-cacao transition-colors">Contact</a>
+
+        <div class="mt-2 pt-3 border-t border-cacao/10 grid grid-cols-2 gap-2.5">
+          <button id="mobile-location-btn" type="button"
+            class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-white border border-cacao/10 shadow-warm text-xs font-bold text-cacao hover:border-mango/40 transition-colors">
+            <svg class="w-4 h-4 text-mango shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            <span>Location</span>
+          </button>
+          <button id="mobile-wishlist-btn" type="button"
+            class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-white border border-cacao/10 shadow-warm text-xs font-bold text-cacao hover:border-rose/30 transition-colors">
+            <svg class="w-4 h-4 text-rose shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+            </svg>
+            <span>Wishlist</span>
+            <span id="mobile-wishlist-count"
+              class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-rose text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+    </nav>
   </header>
 
   <main>
@@ -189,9 +226,9 @@
             </div>
 
             <!-- Primary & Secondary CTAs -->
-            <div class="load-anim-up load-delay-5 flex flex-wrap items-center gap-4 pt-2">
+            <div class="load-anim-up load-delay-5 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
               <button id="hero-cta-btn" type="button"
-                class="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-mango text-cacao font-extrabold text-base shadow-warm-lg hover:brightness-105 transition-all active:scale-95">
+                class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full bg-mango text-cacao font-extrabold text-base shadow-warm-lg hover:brightness-105 transition-all active:scale-95">
                 <span id="hero-cta-text">Order Tub — ₹349</span>
                 <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
                   <path fill-rule="evenodd"
@@ -200,7 +237,7 @@
                 </svg>
               </button>
               <a href="#fiesta-box"
-                class="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-white border border-cacao/15 text-cacao font-bold text-sm hover:border-cacao/40 transition-colors shadow-warm">
+                class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white border border-cacao/15 text-cacao font-bold text-sm hover:border-cacao/40 transition-colors shadow-warm">
                 <span>Build 4-Tub Fiesta Box</span>
                 <span class="px-2 py-0.5 rounded-full bg-pistachio/15 text-pistachio text-xs font-extrabold">15%
                   OFF</span>
@@ -210,37 +247,37 @@
 
           <!-- Right Floating Scoop Visual & Garnishes -->
           <div
-            class="load-anim-scale load-delay-3 lg:col-span-6 relative flex items-center justify-center min-h-[340px] sm:min-h-[430px]">
+            class="load-anim-scale load-delay-3 lg:col-span-6 relative flex items-center justify-center min-h-[310px] sm:min-h-[430px] pt-4 pb-6 sm:py-0">
             <!-- Soft Radial Glow -->
             <div id="hero-glow"
-              class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-mango/25 blur-3xl transition-colors duration-500">
+              class="absolute w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-mango/25 blur-3xl transition-colors duration-500">
             </div>
 
             <!-- Floating Ingredient Garnishes -->
             <div id="garnish-1"
-              class="animate-garnish-1 absolute top-4 left-6 sm:left-12 z-20 px-3.5 py-2 rounded-2xl bg-white/95 backdrop-blur border border-cacao/10 shadow-warm text-sm font-bold flex items-center gap-1.5">
-              <span class="text-xl">🥭</span>
-              <span class="text-xs text-cacao/80">Ratnagiri Pulp</span>
+              class="animate-garnish-1 absolute top-2 left-2 sm:top-4 sm:left-12 z-20 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-white/95 backdrop-blur border border-cacao/10 shadow-warm text-xs sm:text-sm font-bold flex items-center gap-1.5">
+              <span class="text-base sm:text-xl">🥭</span>
+              <span class="text-[11px] sm:text-xs text-cacao/80">Ratnagiri Pulp</span>
             </div>
             <div id="garnish-2"
-              class="animate-garnish-2 absolute bottom-8 left-4 sm:left-8 z-20 px-3.5 py-2 rounded-2xl bg-white/95 backdrop-blur border border-cacao/10 shadow-warm text-sm font-bold flex items-center gap-1.5">
-              <span class="text-xl">✨</span>
-              <span class="text-xs text-cacao/80">Kashmiri Kesar</span>
+              class="animate-garnish-2 absolute bottom-4 left-2 sm:bottom-8 sm:left-8 z-20 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-white/95 backdrop-blur border border-cacao/10 shadow-warm text-xs sm:text-sm font-bold flex items-center gap-1.5">
+              <span class="text-base sm:text-xl">✨</span>
+              <span class="text-[11px] sm:text-xs text-cacao/80">Kashmiri Kesar</span>
             </div>
             <div id="garnish-3"
-              class="animate-garnish-3 absolute top-10 right-4 sm:right-8 z-20 px-3.5 py-2 rounded-2xl bg-white/95 backdrop-blur border border-cacao/10 shadow-warm text-sm font-bold flex items-center gap-1.5">
-              <span class="text-xl">❄️</span>
-              <span class="text-xs text-cacao/80">-18°C Chilled</span>
+              class="animate-garnish-3 absolute top-6 right-2 sm:top-10 sm:right-8 z-20 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-white/95 backdrop-blur border border-cacao/10 shadow-warm text-xs sm:text-sm font-bold flex items-center gap-1.5">
+              <span class="text-base sm:text-xl">❄️</span>
+              <span class="text-[11px] sm:text-xs text-cacao/80">-18°C Chilled</span>
             </div>
 
             <!-- Main Floating Scoop Card -->
             <div
-              class="animate-float-slow relative z-10 w-72 h-72 sm:w-[370px] sm:h-[370px] rounded-[2.5rem] bg-white p-4 shadow-warm-lg border border-cacao/8 flex items-center justify-center">
+              class="animate-float-slow relative z-10 w-64 h-64 sm:w-[370px] sm:h-[370px] rounded-[2.5rem] bg-white p-3.5 sm:p-4 shadow-warm-lg border border-cacao/8 flex items-center justify-center">
               <img id="hero-image" src="assets/alphonso-mango.jpg" alt="Ratnagiri Alphonso Mango Ice Cream"
                 class="w-full h-full object-cover rounded-[2rem] transition-all duration-500" />
               <!-- Floating Flavor Tag -->
               <div
-                class="absolute -bottom-4 right-6 px-4 py-2 rounded-2xl bg-cacao text-cream shadow-warm-lg flex items-center gap-2.5">
+                class="absolute -bottom-4 right-4 sm:right-6 px-3.5 py-2 sm:px-4 rounded-2xl bg-cacao text-cream shadow-warm-lg flex items-center gap-2.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-mango"></span>
                 <div>
                   <p id="hero-card-title" class="text-xs font-extrabold leading-tight">Ratnagiri Alphonso</p>
@@ -340,9 +377,38 @@
         </button>
       </div>
 
-      <!-- 4-Column Responsive Product Grid -->
-      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Populated dynamically by app.js -->
+      <!-- Mobile One-by-One Slider / Desktop 4-Column Responsive Product Grid -->
+      <div id="product-slider-wrap" class="relative">
+        <div id="product-grid"
+          class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar gap-4 pb-2 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 sm:overflow-visible sm:pb-0">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <!-- Mobile Left & Right Swipe Buttons -->
+        <div id="product-slider-controls" class="flex sm:hidden items-center justify-between gap-4 mt-4">
+          <button id="product-slider-prev" type="button" aria-label="Previous flavor"
+            class="w-11 h-11 rounded-full bg-white border border-cacao/15 shadow-warm flex items-center justify-center text-cacao hover:bg-cacao hover:text-cream disabled:opacity-35 disabled:pointer-events-none transition-all active:scale-95">
+            <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z"
+                clip-rule="evenodd" />
+            </svg>
+          </button>
+
+          <div class="flex items-center gap-2 text-xs font-extrabold text-cacao/70">
+            <span id="product-slider-counter" class="px-3.5 py-1.5 rounded-full bg-white border border-cacao/10 shadow-warm">1 / 8</span>
+            <span class="text-[11px] font-semibold text-cacao/50">Swipe</span>
+          </div>
+
+          <button id="product-slider-next" type="button" aria-label="Next flavor"
+            class="w-11 h-11 rounded-full bg-white border border-cacao/15 shadow-warm flex items-center justify-center text-cacao hover:bg-cacao hover:text-cream disabled:opacity-35 disabled:pointer-events-none transition-all active:scale-95">
+            <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
+                clip-rule="evenodd" />
+            </svg>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -387,7 +453,7 @@
               </div>
 
               <!-- 4 Visual Slots -->
-              <div id="fiesta-slots" class="grid grid-cols-2 gap-3.5">
+              <div id="fiesta-slots" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <!-- Populated by app.js -->
               </div>
             </div>
@@ -564,9 +630,9 @@
 
   <!-- Quick-View Modal -->
   <div id="quickview-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cacao/45 backdrop-blur-xs">
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cacao/45 backdrop-blur-xs overflow-y-auto">
     <div
-      class="bg-white rounded-[2rem] max-w-lg w-full overflow-hidden shadow-warm-lg border border-cacao/10 animate-pop relative">
+      class="bg-white rounded-[2rem] max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-warm-lg border border-cacao/10 animate-pop relative my-auto">
       <button id="quickview-close" type="button" aria-label="Close Quick View"
         class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-cream/90 border border-cacao/10 flex items-center justify-center text-cacao hover:bg-cacao hover:text-cream transition-colors">
         ✕
@@ -579,8 +645,8 @@
 
   <!-- Location Modal (Opened by Header Location Icon) -->
   <div id="pincode-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cacao/45 backdrop-blur-xs">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-warm-lg border border-cacao/10 animate-pop">
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cacao/45 backdrop-blur-xs overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-warm-lg border border-cacao/10 animate-pop my-auto">
       <div class="flex items-start justify-between mb-3">
         <div>
           <h3 class="font-display font-bold text-xl text-cacao">Verify Delivery Location</h3>
@@ -609,9 +675,9 @@
         <label for="custom-area-input" class="block text-[11px] font-bold uppercase tracking-wider text-cacao/55">
           Or Enter Your Own Area
         </label>
-        <div class="flex gap-2">
+        <div class="flex flex-col sm:flex-row gap-2">
           <input id="custom-area-input" type="text" placeholder="e.g. Kundogoli, Station Para, Shibpur..."
-            class="flex-1 px-3.5 py-2.5 rounded-xl bg-cream border border-cacao/15 text-xs sm:text-sm font-semibold text-cacao placeholder:text-cacao/40 focus:outline-none focus:border-mango" />
+            class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-cream border border-cacao/15 text-xs sm:text-sm font-semibold text-cacao placeholder:text-cacao/40 focus:outline-none focus:border-mango" />
           <select id="custom-area-zone"
             class="px-3 py-2.5 rounded-xl bg-cream border border-cacao/15 text-xs font-bold text-cacao focus:outline-none focus:border-mango">
             <option value="Bansberia|0.8|14 mins">Bansberia</option>
@@ -647,9 +713,9 @@
 
   <!-- Location Verified Pop-up Modal -->
   <div id="location-popup-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cacao/45 backdrop-blur-xs">
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cacao/45 backdrop-blur-xs overflow-y-auto">
     <div
-      class="bg-white rounded-[2rem] max-w-md w-full p-6 sm:p-7 shadow-warm-lg border border-cacao/10 animate-pop relative">
+      class="bg-white rounded-[2rem] max-w-md w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 shadow-warm-lg border border-cacao/10 animate-pop relative my-auto">
       <button id="location-popup-close" type="button" aria-label="Close Location Confirmation"
         class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream border border-cacao/10 flex items-center justify-center text-cacao/70 hover:bg-cacao hover:text-cream transition-colors">
         ✕
@@ -662,7 +728,7 @@
 
   <!-- Toast Notification -->
   <div id="toast"
-    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-cacao text-cream text-xs sm:text-sm font-bold shadow-warm-lg items-center gap-2">
+    class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden max-w-[calc(100vw-2rem)] px-5 py-3 rounded-full bg-cacao text-cream text-xs sm:text-sm font-bold shadow-warm-lg items-center gap-2 text-center">
     <span id="toast-msg">Added to cart</span>
   </div>
 

@@ -828,12 +828,15 @@ function renderProducts(animateGrid = true) {
     });
   }
 
+  const prevScrollLeft = animateGrid ? 0 : productGrid.scrollLeft;
+
   if (filtered.length === 0) {
     productGrid.innerHTML = `
-      <div class="col-span-full text-center py-14 bg-white rounded-3xl border border-cacao/10 shadow-warm animate-pop">
+      <div class="w-full shrink-0 sm:col-span-full text-center py-14 bg-white rounded-3xl border border-cacao/10 shadow-warm animate-pop">
         <p class="font-display font-bold text-xl text-cacao">No flavors match this view yet.</p>
         <button type="button" onclick="resetFlavorFilters()" class="mt-4 px-5 py-2.5 rounded-full bg-mango text-cacao text-sm font-bold">Show All Flavors</button>
       </div>`;
+    updateProductSliderControls(0);
     return;
   }
 
@@ -847,8 +850,8 @@ function renderProducts(animateGrid = true) {
       const enterStyle = animateGrid ? `style="--card-index: ${idx};"` : '';
 
       return `
-      <article ${enterStyle} class="product-card ${enterClass} bg-white rounded-[1.75rem] p-4 shadow-warm border border-cacao/8 flex flex-col justify-between">
-        <div>
+      <article ${enterStyle} class="product-card ${enterClass} w-full shrink-0 snap-center sm:w-auto sm:shrink bg-white rounded-[1.75rem] p-3.5 sm:p-4 shadow-warm border border-cacao/8 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
           <!-- Top Image Area (Click to open Product Pop-up) -->
           <div onclick="openQuickView('${product.id}')" class="product-image-wrap relative rounded-2xl bg-cream overflow-hidden aspect-square mb-4 flex items-center justify-center cursor-pointer">
             <!-- Top-Left Badge -->
@@ -886,7 +889,7 @@ function renderProducts(animateGrid = true) {
             ${product.sizes
           .map(
             (sz, idx) => `
-              <button type="button" onclick="selectSize('${product.id}', ${idx})" class="px-2.5 py-2 rounded-xl text-[11px] font-bold border text-center transition-all ${idx === sizeIdx
+              <button type="button" onclick="selectSize('${product.id}', ${idx})" class="min-w-0 px-2 sm:px-2.5 py-2 rounded-xl text-[11px] font-bold border text-center transition-all ${idx === sizeIdx
                 ? 'bg-mango/15 border-mango text-cacao'
                 : 'bg-cream/60 border-cacao/10 text-cacao/70 hover:border-cacao/30'
               }">
@@ -922,6 +925,69 @@ function renderProducts(animateGrid = true) {
       </article>`;
     })
     .join('');
+
+  if (animateGrid) {
+    productGrid.scrollTo({ left: 0, behavior: 'auto' });
+  } else {
+    productGrid.scrollLeft = prevScrollLeft;
+  }
+  updateProductSliderControls(filtered.length);
+}
+
+const productSliderControls = document.getElementById('product-slider-controls');
+const productSliderPrev = document.getElementById('product-slider-prev');
+const productSliderNext = document.getElementById('product-slider-next');
+const productSliderCounter = document.getElementById('product-slider-counter');
+
+function getSliderStepWidth() {
+  const firstCard = productGrid.querySelector('.product-card');
+  if (!firstCard) return productGrid.clientWidth;
+  const gap = 16; // matches Tailwind gap-4 on mobile
+  return firstCard.getBoundingClientRect().width + gap;
+}
+
+function updateProductSliderControls(totalCards) {
+  if (!productSliderControls) return;
+  const count = typeof totalCards === 'number'
+    ? totalCards
+    : productGrid.querySelectorAll('.product-card').length;
+
+  if (count <= 1) {
+    productSliderControls.classList.add('hidden');
+    return;
+  }
+  productSliderControls.classList.remove('hidden');
+
+  const step = getSliderStepWidth() || 1;
+  const currentIndex = Math.min(count - 1, Math.max(0, Math.round(productGrid.scrollLeft / step)));
+
+  if (productSliderCounter) {
+    productSliderCounter.textContent = `${currentIndex + 1} / ${count}`;
+  }
+  if (productSliderPrev) {
+    productSliderPrev.disabled = currentIndex <= 0;
+  }
+  if (productSliderNext) {
+    productSliderNext.disabled = currentIndex >= count - 1;
+  }
+}
+
+if (productSliderPrev && productSliderNext && productGrid) {
+  productSliderPrev.addEventListener('click', () => {
+    productGrid.scrollBy({ left: -getSliderStepWidth(), behavior: 'smooth' });
+  });
+
+  productSliderNext.addEventListener('click', () => {
+    productGrid.scrollBy({ left: getSliderStepWidth(), behavior: 'smooth' });
+  });
+
+  let sliderScrollRaf = null;
+  productGrid.addEventListener('scroll', () => {
+    if (sliderScrollRaf) cancelAnimationFrame(sliderScrollRaf);
+    sliderScrollRaf = requestAnimationFrame(() => updateProductSliderControls());
+  }, { passive: true });
+
+  window.addEventListener('resize', () => updateProductSliderControls());
 }
 
 window.selectSize = function (productId, sizeIdx) {
@@ -951,15 +1017,19 @@ window.toggleWishlist = function (productId) {
 
 function updateWishlistBadge() {
   const count = state.wishlist.size;
-  if (count > 0) {
-    wishlistCount.textContent = count;
-    wishlistCount.classList.remove('hidden');
-  } else {
-    wishlistCount.classList.add('hidden');
-  }
+  const mobileWishlistCount = document.getElementById('mobile-wishlist-count');
+  [wishlistCount, mobileWishlistCount].forEach((badge) => {
+    if (!badge) return;
+    if (count > 0) {
+      badge.textContent = count;
+      badge.classList.remove('hidden');
+    } else {
+      badge.classList.add('hidden');
+    }
+  });
 }
 
-wishlistBtn.addEventListener('click', () => {
+function toggleWishlistFilterView() {
   if (state.wishlist.size === 0) {
     showToast('Tap the heart on any flavor to save it!');
     return;
@@ -968,7 +1038,9 @@ wishlistBtn.addEventListener('click', () => {
   renderProducts();
   document.getElementById('flavors').scrollIntoView({ behavior: 'smooth' });
   showToast(state.wishlistOnly ? 'Showing your saved flavors' : 'Showing all flavors');
-});
+}
+
+wishlistBtn.addEventListener('click', toggleWishlistFilterView);
 
 // 4. Build Your Fiesta Box (Custom 4-Tub Bundle)
 function renderFiestaBox() {
@@ -1560,6 +1632,53 @@ if (pincodeModal) {
   });
 }
 
+// Mobile Navigation Menu Toggle
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+const mobileMenuIconOpen = document.getElementById('mobile-menu-icon-open');
+const mobileMenuIconClose = document.getElementById('mobile-menu-icon-close');
+
+function setMobileMenuOpen(isOpen) {
+  if (!mobileNavDrawer || !mobileMenuBtn) return;
+  mobileNavDrawer.classList.toggle('hidden', !isOpen);
+  mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+  if (mobileMenuIconOpen) mobileMenuIconOpen.classList.toggle('hidden', isOpen);
+  if (mobileMenuIconClose) mobileMenuIconClose.classList.toggle('hidden', !isOpen);
+}
+
+if (mobileMenuBtn && mobileNavDrawer) {
+  mobileMenuBtn.addEventListener('click', () => {
+    const isCurrentlyOpen = !mobileNavDrawer.classList.contains('hidden');
+    setMobileMenuOpen(!isCurrentlyOpen);
+  });
+
+  mobileNavDrawer.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMobileMenuOpen(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !mobileNavDrawer.classList.contains('hidden')) {
+      setMobileMenuOpen(false);
+    }
+  });
+
+  const mobileLocationBtn = document.getElementById('mobile-location-btn');
+  if (mobileLocationBtn) {
+    mobileLocationBtn.addEventListener('click', () => {
+      setMobileMenuOpen(false);
+      openLocationModal();
+    });
+  }
+
+  const mobileWishlistBtn = document.getElementById('mobile-wishlist-btn');
+  if (mobileWishlistBtn) {
+    mobileWishlistBtn.addEventListener('click', () => {
+      setMobileMenuOpen(false);
+      toggleWishlistFilterView();
+    });
+  }
+}
+
 // Header Brand Reset (Full Website Reset)
 const brandResetLink = document.getElementById('brand-reset-link');
 if (brandResetLink) {
@@ -1613,14 +1732,11 @@ renderAreaHistory();
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
-            if (entry.target.id === 'flavors') {
-              renderProducts(true);
-            }
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0, rootMargin: '60px 0px' }
     );
     revealSections.forEach((sec) => observer.observe(sec));
   } else {
