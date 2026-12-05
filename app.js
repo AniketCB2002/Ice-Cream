@@ -604,12 +604,20 @@ const FIESTA_FLAVORS = [
 ];
 
 // App State
+let savedWishlistIds = [];
+try {
+  const rawWishlist = localStorage.getItem('thandai_wishlist');
+  if (rawWishlist) savedWishlistIds = JSON.parse(rawWishlist) || [];
+} catch (_) {
+  savedWishlistIds = [];
+}
+
 const state = {
   activeHero: 'mango',
   activeFilter: 'All Flavors',
   selectedSizes: {}, // productId -> sizeIndex (default 1 for 500ml Tub)
   cart: [], // { key, id, name, sizeLabel, price, image, qty }
-  wishlist: new Set(),
+  wishlist: new Set(Array.isArray(savedWishlistIds) ? savedWishlistIds : []),
   fiestaBox: [], // array of up to 4 fiesta flavor objects
   wishlistOnly: false,
   searchQuery: '',
@@ -652,6 +660,8 @@ const cartPanel = document.getElementById('cart-panel');
 const cartItemsContainer = document.getElementById('cart-items-container');
 const cartCountBadge = document.getElementById('cart-count-badge');
 const cartSubtotalEl = document.getElementById('cart-subtotal');
+const cartDiscountRowEl = document.getElementById('cart-discount-row');
+const cartDiscountAmountEl = document.getElementById('cart-discount-amount');
 const cartDeliveryFeeEl = document.getElementById('cart-delivery-fee');
 const cartTotalEl = document.getElementById('cart-total');
 const freeDeliveryText = document.getElementById('free-delivery-text');
@@ -660,6 +670,11 @@ const checkoutBtn = document.getElementById('checkout-btn');
 
 const wishlistBtn = document.getElementById('wishlist-btn');
 const wishlistCount = document.getElementById('wishlist-count');
+const wishlistModal = document.getElementById('wishlist-modal');
+const wishlistCloseBtn = document.getElementById('wishlist-close');
+const wishlistGrid = document.getElementById('wishlist-grid');
+const wishlistSectionCount = document.getElementById('wishlist-section-count');
+const wishlistClearBtn = document.getElementById('wishlist-clear-btn');
 
 const quickviewModal = document.getElementById('quickview-modal');
 const quickviewContent = document.getElementById('quickview-content');
@@ -703,12 +718,12 @@ function setHeroFlavor(key) {
   heroCtaText.textContent = flavor.ctaText;
 
   // Update glow
-  heroGlow.className = `absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl transition-colors duration-500 ${flavor.glowClass}`;
+  heroGlow.className = `absolute w-64 h-64 sm:w-96 sm:h-96 rounded-full blur-3xl transition-colors duration-500 ${flavor.glowClass}`;
 
   // Update garnishes
   flavor.garnishes.forEach((g, idx) => {
     if (garnishEls[idx]) {
-      garnishEls[idx].innerHTML = `<span class="text-xl">${g.icon}</span><span class="text-xs text-cacao/80">${g.label}</span>`;
+      garnishEls[idx].innerHTML = `<span class="text-base sm:text-xl">${g.icon}</span><span class="text-[11px] sm:text-xs text-cacao/80">${g.label}</span>`;
     }
   });
 
@@ -789,7 +804,9 @@ if (flavorSearchInput) {
   flavorSearchInput.addEventListener('input', () => {
     state.searchQuery = flavorSearchInput.value.trim().toLowerCase();
     if (flavorSearchClear) {
-      flavorSearchClear.classList.toggle('hidden', state.searchQuery.length === 0);
+      const hasQuery = state.searchQuery.length > 0;
+      flavorSearchClear.classList.toggle('hidden', !hasQuery);
+      flavorSearchClear.classList.toggle('flex', hasQuery);
     }
     renderProducts(false);
   });
@@ -800,6 +817,7 @@ if (flavorSearchClear && flavorSearchInput) {
     flavorSearchInput.value = '';
     state.searchQuery = '';
     flavorSearchClear.classList.add('hidden');
+    flavorSearchClear.classList.remove('flex');
     flavorSearchInput.focus();
     renderProducts(true);
   });
@@ -993,6 +1011,7 @@ if (productSliderPrev && productSliderNext && productGrid) {
 window.selectSize = function (productId, sizeIdx) {
   state.selectedSizes[productId] = sizeIdx;
   renderProducts(false);
+  renderWishlistSection();
 };
 
 window.addProductToCart = function (productId) {
@@ -1003,6 +1022,12 @@ window.addProductToCart = function (productId) {
   addToCart(product.id, product.name, sz.short, sz.price, product.image);
 };
 
+function saveWishlist() {
+  try {
+    localStorage.setItem('thandai_wishlist', JSON.stringify(Array.from(state.wishlist)));
+  } catch (_) { }
+}
+
 window.toggleWishlist = function (productId) {
   if (state.wishlist.has(productId)) {
     state.wishlist.delete(productId);
@@ -1011,7 +1036,9 @@ window.toggleWishlist = function (productId) {
     state.wishlist.add(productId);
     showToast('Saved to wishlist ♥');
   }
+  saveWishlist();
   updateWishlistBadge();
+  renderWishlistSection();
   renderProducts(state.wishlistOnly);
 };
 
@@ -1023,21 +1050,115 @@ function updateWishlistBadge() {
     if (count > 0) {
       badge.textContent = count;
       badge.classList.remove('hidden');
+      badge.classList.add('flex');
     } else {
       badge.classList.add('hidden');
+      badge.classList.remove('flex');
+    }
+  });
+}
+
+function renderWishlistSection() {
+  if (!wishlistGrid) return;
+  const savedProducts = PRODUCTS.filter((p) => state.wishlist.has(p.id));
+  const count = savedProducts.length;
+
+  if (wishlistSectionCount) {
+    wishlistSectionCount.textContent = `${count} saved`;
+  }
+  if (wishlistClearBtn) {
+    wishlistClearBtn.classList.toggle('hidden', count === 0);
+  }
+
+  if (count === 0) {
+    wishlistGrid.innerHTML = `
+      <div class="col-span-full text-center py-10 px-6 bg-white rounded-3xl border border-dashed border-cacao/15 shadow-warm">
+        <div class="w-12 h-12 mx-auto rounded-full bg-rose/10 text-rose flex items-center justify-center text-xl mb-3">♡</div>
+        <p class="font-display font-bold text-lg text-cacao">Your wishlist is empty</p>
+        <p class="text-xs text-cacao/60 mt-1 max-w-sm mx-auto">Tap the heart icon on any flavor above to save your favorite scoops here.</p>
+        <button type="button" onclick="closeWishlistModal(); document.getElementById('flavors').scrollIntoView({ behavior: 'smooth' })"
+          class="mt-4 px-5 py-2.5 rounded-full bg-mango text-cacao text-xs font-extrabold shadow-warm hover:brightness-105 transition-all">
+          Browse Flavors
+        </button>
+      </div>`;
+    return;
+  }
+
+  wishlistGrid.innerHTML = savedProducts
+    .map((product) => {
+      const sizeIdx = state.selectedSizes[product.id] ?? 1;
+      const activeSize = product.sizes[sizeIdx];
+      return `
+      <article class="bg-white rounded-3xl p-4 shadow-warm border border-cacao/8 flex flex-col justify-between min-w-0 animate-pop">
+        <div>
+          <div onclick="closeWishlistModal(); openQuickView('${product.id}')" class="relative rounded-2xl bg-cream overflow-hidden aspect-[4/3] mb-3 cursor-pointer">
+            <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" loading="lazy" />
+            <button type="button" onclick="event.stopPropagation(); toggleWishlist('${product.id}')" aria-label="Remove ${product.name} from wishlist"
+              class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/95 border border-cacao/10 text-rose flex items-center justify-center shadow-warm hover:bg-rose hover:text-white transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+              </svg>
+            </button>
+          </div>
+          <h3 onclick="closeWishlistModal(); openQuickView('${product.id}')" class="font-display font-bold text-base text-cacao leading-snug cursor-pointer hover:text-rose transition-colors truncate">${product.name}</h3>
+          <p class="text-xs text-cacao/60 mt-0.5 truncate">${product.notes}</p>
+        </div>
+        <div class="mt-3 pt-3 border-t border-cacao/8 flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider font-bold text-cacao/45 block">${activeSize.short}</span>
+            <span class="font-display font-extrabold text-lg text-cacao">₹${activeSize.price}</span>
+          </div>
+          <button type="button" onclick="addProductToCart('${product.id}')"
+            class="h-9 px-3.5 rounded-full bg-cacao text-cream text-xs font-extrabold hover:bg-cacao/90 active:scale-95 transition-all shadow-warm">
+            + Add
+          </button>
+        </div>
+      </article>`;
+    })
+    .join('');
+}
+
+if (wishlistClearBtn) {
+  wishlistClearBtn.addEventListener('click', () => {
+    state.wishlist.clear();
+    saveWishlist();
+    updateWishlistBadge();
+    renderWishlistSection();
+    renderProducts(false);
+    showToast('Wishlist cleared');
+  });
+}
+
+function openWishlistModal() {
+  if (!wishlistModal) return;
+  renderWishlistSection();
+  wishlistModal.classList.remove('hidden');
+  wishlistModal.classList.add('flex');
+}
+
+function closeWishlistModal() {
+  if (!wishlistModal) return;
+  wishlistModal.classList.add('hidden');
+  wishlistModal.classList.remove('flex');
+}
+window.closeWishlistModal = closeWishlistModal;
+
+if (wishlistCloseBtn) {
+  wishlistCloseBtn.addEventListener('click', closeWishlistModal);
+}
+if (wishlistModal) {
+  wishlistModal.addEventListener('click', (e) => {
+    if (e.target === wishlistModal) closeWishlistModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !wishlistModal.classList.contains('hidden')) {
+      closeWishlistModal();
     }
   });
 }
 
 function toggleWishlistFilterView() {
-  if (state.wishlist.size === 0) {
-    showToast('Tap the heart on any flavor to save it!');
-    return;
-  }
-  state.wishlistOnly = !state.wishlistOnly;
-  renderProducts();
-  document.getElementById('flavors').scrollIntoView({ behavior: 'smooth' });
-  showToast(state.wishlistOnly ? 'Showing your saved flavors' : 'Showing all flavors');
+  openWishlistModal();
 }
 
 wishlistBtn.addEventListener('click', toggleWishlistFilterView);
@@ -1092,7 +1213,7 @@ function renderFiestaBox() {
   fiestaProgressBar.style.width = `${(count / 4) * 100}%`;
 
   const rawTotal = state.fiestaBox.reduce((sum, item) => sum + item.price, 0);
-  const displayRaw = count === 0 ? 480 : rawTotal;
+  const displayRaw = count === 0 ? 0 : rawTotal;
   const discounted = Math.round(displayRaw * 0.85);
 
   fiestaOriginalPrice.textContent = `₹${displayRaw}`;
@@ -1188,10 +1309,19 @@ function renderCart() {
   }
 
   const isDeliverable = currentDistanceKm <= DELIVERY_RADIUS_KM;
+  const hasFirstOrderDiscount = Boolean(firstOrderPromo && firstOrderPromo.unlocked && isDeliverable && subtotal > 0);
+  const discountAmount = hasFirstOrderDiscount ? Math.round(subtotal * 0.1) : 0;
+  const discountedSubtotal = Math.max(0, subtotal - discountAmount);
   const deliveryFee = !isDeliverable || subtotal === 0 || subtotal >= freeThreshold ? 0 : 49;
+
   cartSubtotalEl.textContent = `₹${subtotal}`;
+  if (cartDiscountRowEl && cartDiscountAmountEl) {
+    cartDiscountRowEl.classList.toggle('hidden', !hasFirstOrderDiscount);
+    cartDiscountRowEl.classList.toggle('flex', hasFirstOrderDiscount);
+    cartDiscountAmountEl.textContent = `-₹${discountAmount}`;
+  }
   cartDeliveryFeeEl.textContent = !isDeliverable ? 'No Delivery' : subtotal === 0 ? '₹0' : deliveryFee === 0 ? 'FREE' : `₹${deliveryFee}`;
-  cartTotalEl.textContent = `₹${subtotal + deliveryFee}`;
+  cartTotalEl.textContent = `₹${discountedSubtotal + deliveryFee}`;
   checkoutBtn.disabled = state.cart.length === 0 || !isDeliverable;
   checkoutBtn.textContent = !isDeliverable
     ? `No Delivery (${currentDistanceKm.toFixed(1)} km — Over 10 km)`
@@ -1530,6 +1660,22 @@ window.removeAreaHistoryItem = function (index, event) {
   renderAreaHistory();
 };
 
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  }[ch]));
+}
+
+window.selectAreaHistoryItem = function (index) {
+  const item = areaHistory[index];
+  if (!item) return;
+  applyLocationChoice(item.city, item.distance, false, currentBranchName);
+};
+
 function renderAreaHistory() {
   if (!areaHistoryContainer) return;
   if (clearAreaHistoryBtn) {
@@ -1548,14 +1694,14 @@ function renderAreaHistory() {
       const isDeliverable = item.distance <= DELIVERY_RADIUS_KM;
       const isActive = item.city === currentLocationChosen;
       return `
-        <div onclick="applyLocationChoice('${item.city.replace(/'/g, "\\'")}', ${item.distance}, false, '${currentBranchName.replace(/'/g, "\\'")}')"
+        <div onclick="selectAreaHistoryItem(${idx})"
           class="city-option cursor-pointer w-full text-left px-3.5 py-2.5 rounded-xl border ${isActive ? 'border-mango bg-mango/10' : 'border-cacao/10 hover:border-mango'} font-semibold text-xs sm:text-sm flex justify-between items-center gap-2 transition-colors">
           <span class="inline-flex items-center gap-2 min-w-0">
             <svg class="w-4 h-4 ${isDeliverable ? 'text-mango' : 'text-rose'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
             </svg>
-            <span class="truncate">${item.city}</span>
+            <span class="truncate">${escapeHtml(item.city)}</span>
           </span>
           <span class="flex items-center gap-2 shrink-0">
             <span class="text-[11px] font-bold ${isDeliverable ? 'text-pistachio' : 'text-rose'}">${isDeliverable ? 'Delivery' : 'No Delivery'}</span>
@@ -1679,6 +1825,135 @@ if (mobileMenuBtn && mobileNavDrawer) {
   }
 }
 
+// First-Visit 10% Discount Modal
+const FIRST_DISCOUNT_STORAGE_KEY = 'thandai_first_order_promo';
+let firstOrderPromo = null;
+try {
+  const savedPromo = localStorage.getItem(FIRST_DISCOUNT_STORAGE_KEY);
+  if (savedPromo) firstOrderPromo = JSON.parse(savedPromo);
+} catch (_) {
+  firstOrderPromo = null;
+}
+
+const firstDiscountModal = document.getElementById('first-discount-modal');
+const firstDiscountClose = document.getElementById('first-discount-close');
+const firstDiscountSkip = document.getElementById('first-discount-skip');
+const firstDiscountDone = document.getElementById('first-discount-done');
+const firstDiscountForm = document.getElementById('first-discount-form');
+const firstDiscountEmail = document.getElementById('first-discount-email');
+const firstDiscountArea = document.getElementById('first-discount-area');
+const firstDiscountZone = document.getElementById('first-discount-zone');
+const firstDiscountError = document.getElementById('first-discount-error');
+const firstDiscountFormWrap = document.getElementById('first-discount-form-wrap');
+const firstDiscountSuccess = document.getElementById('first-discount-success');
+const firstDiscountSuccessMsg = document.getElementById('first-discount-success-msg');
+
+function saveFirstOrderPromo(data) {
+  firstOrderPromo = data;
+  try {
+    localStorage.setItem(FIRST_DISCOUNT_STORAGE_KEY, JSON.stringify(data));
+  } catch (_) { }
+}
+
+function openFirstDiscountModal() {
+  if (!firstDiscountModal) return;
+  firstDiscountModal.classList.remove('hidden');
+  firstDiscountModal.classList.add('flex');
+}
+
+function closeFirstDiscountModal(markDismissed = false) {
+  if (!firstDiscountModal) return;
+  firstDiscountModal.classList.add('hidden');
+  firstDiscountModal.classList.remove('flex');
+  if (markDismissed && (!firstOrderPromo || !firstOrderPromo.unlocked)) {
+    saveFirstOrderPromo({ dismissed: true });
+  }
+}
+
+if (firstDiscountClose) {
+  firstDiscountClose.addEventListener('click', () => closeFirstDiscountModal(true));
+}
+if (firstDiscountSkip) {
+  firstDiscountSkip.addEventListener('click', () => closeFirstDiscountModal(true));
+}
+if (firstDiscountDone) {
+  firstDiscountDone.addEventListener('click', () => {
+    closeFirstDiscountModal(false);
+    const flavorsEl = document.getElementById('flavors');
+    if (flavorsEl) flavorsEl.scrollIntoView({ behavior: 'smooth' });
+  });
+}
+if (firstDiscountModal) {
+  firstDiscountModal.addEventListener('click', (e) => {
+    if (e.target === firstDiscountModal) closeFirstDiscountModal(true);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !firstDiscountModal.classList.contains('hidden')) {
+      closeFirstDiscountModal(true);
+    }
+  });
+}
+
+if (firstDiscountForm && firstDiscountEmail && firstDiscountArea && firstDiscountZone) {
+  firstDiscountForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = firstDiscountEmail.value.trim();
+    const areaName = firstDiscountArea.value.trim();
+
+    if (!email || !firstDiscountEmail.checkValidity()) {
+      if (firstDiscountError) {
+        firstDiscountError.textContent = 'Please enter a valid email address.';
+        firstDiscountError.classList.remove('hidden');
+      }
+      firstDiscountEmail.focus();
+      return;
+    }
+
+    if (!areaName) {
+      if (firstDiscountError) {
+        firstDiscountError.textContent = 'Please enter your delivery area.';
+        firstDiscountError.classList.remove('hidden');
+      }
+      firstDiscountArea.focus();
+      return;
+    }
+
+    const [zoneName, distStr, etaText] = firstDiscountZone.value.split('|');
+    const dist = parseFloat(distStr || '1.0');
+    const isDeliverable = dist <= DELIVERY_RADIUS_KM;
+
+    if (!isDeliverable) {
+      if (firstDiscountError) {
+        firstDiscountError.textContent = `Sorry, ${areaName} (${dist.toFixed(1)} km) is outside our 10 km delivery zone. Select Bansberia, Tribeni, or Bandel to unlock the 10% discount.`;
+        firstDiscountError.classList.remove('hidden');
+      }
+      return;
+    }
+
+    if (firstDiscountError) firstDiscountError.classList.add('hidden');
+
+    const formattedLocation = `${areaName}, ${zoneName} • ${etaText}`;
+    saveFirstOrderPromo({
+      unlocked: true,
+      email,
+      location: formattedLocation,
+      distance: dist,
+    });
+
+    addToAreaHistory(formattedLocation, dist);
+    applyLocationChoice(formattedLocation, dist, true, currentBranchName);
+
+    if (firstDiscountFormWrap) firstDiscountFormWrap.classList.add('hidden');
+    if (firstDiscountSuccess) firstDiscountSuccess.classList.remove('hidden');
+    if (firstDiscountSuccessMsg) {
+      firstDiscountSuccessMsg.innerHTML = `Welcome <strong>${escapeHtml(email)}</strong>! Delivery to <strong>${escapeHtml(areaName)}, ${escapeHtml(zoneName)}</strong> is verified (${dist.toFixed(1)} km). Your <strong>10% discount</strong> is now active in your cart.`;
+    }
+
+    renderCart();
+    showToast('🎉 10% First-Order Discount unlocked!');
+  });
+}
+
 // Header Brand Reset (Full Website Reset)
 const brandResetLink = document.getElementById('brand-reset-link');
 if (brandResetLink) {
@@ -1686,6 +1961,7 @@ if (brandResetLink) {
     e.preventDefault();
     try {
       localStorage.removeItem('thandai_area_history');
+      localStorage.removeItem(FIRST_DISCOUNT_STORAGE_KEY);
       if (window.location.hash) {
         history.replaceState(null, '', window.location.pathname + window.location.search);
       }
@@ -1700,6 +1976,8 @@ if (brandResetLink) {
 // Initial Render
 setHeroFlavor('mango');
 renderProducts();
+updateWishlistBadge();
+renderWishlistSection();
 renderFiestaBox();
 renderCart();
 renderAreaHistory();
@@ -1716,6 +1994,9 @@ renderAreaHistory();
       pageLoader.classList.add('is-done');
     }
     document.body.classList.add('page-loaded');
+    if (!firstOrderPromo) {
+      setTimeout(openFirstDiscountModal, 650);
+    }
   }
 
   window.addEventListener('load', () => {
